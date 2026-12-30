@@ -15,8 +15,13 @@ WhatsApp ni a Meta.
 | Ubuntu 25.04 o posterior, Debian 13 | `sudo apt install ./whats-decybersec_*_all.deb` |
 | Cualquier otra | Dar permiso de ejecución al `.AppImage` y abrirlo |
 
-En Fedora, los vídeos H.264 necesitan `libavcodec-freeworld`, de
-[RPM Fusion](https://rpmfusion.org/Configuration).
+En Fedora, los vídeos de WhatsApp necesitan además el descodificador H.264, que
+está en [RPM Fusion](https://rpmfusion.org/Configuration):
+
+```bash
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+sudo dnf install libavcodec-freeworld
+```
 
 ## Usar
 
