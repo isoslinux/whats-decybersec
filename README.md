@@ -1,11 +1,31 @@
 # Whats-Decybersec
 
-WhatsApp Web en su propia ventana para Linux, sin publicidad, sin peticiones de
-donación y sin barras añadidas: al abrirlo solo se ve WhatsApp.
+**WhatsApp para Linux, limpio.** Una aplicación de escritorio que abre WhatsApp
+en su propia ventana y no añade nada más: ni publicidad, ni peticiones de
+donación, ni barras o menús de por medio.
 
-Es una versión modificada de [ZapZap](https://github.com/rafatosta/zapzap), de
-Rafael Tosta, desde su versión 7.5.3 (diciembre de 2026). No está afiliada a
-WhatsApp ni a Meta.
+## De qué va
+
+WhatsApp no ofrece una aplicación oficial para Linux, y muchas de las
+alternativas añaden avisos y botones que no hacen falta. Este proyecto parte de
+[ZapZap](https://github.com/rafatosta/zapzap), un buen cliente de código abierto
+creado por Rafael Tosta, y lo deja en lo esencial.
+
+- **Solo WhatsApp.** Al abrirlo se ve WhatsApp Web, sin nada alrededor.
+- **Las opciones de WhatsApp Web.** Se carga la página oficial, así que sus
+  funciones nuevas llegan solas.
+- **Integrado en el escritorio.** Ventana propia, notificaciones, icono en la
+  bandeja, inicio con el sistema y varias cuentas.
+- **Código abierto.** Se puede revisar, modificar y compartir.
+
+## Qué cambia respecto a ZapZap
+
+- Se han quitado las donaciones, sus recordatorios y la página para informar de
+  problemas.
+- La barra lateral y el menú vienen ocultos; se pueden volver a activar en la
+  configuración.
+- No hay asistente inicial: se abre directamente el código QR.
+- Tiene nombre, icono y paquetes propios.
 
 ## Instalar
 
@@ -41,6 +61,13 @@ Lo propio está en `zapzap/whats_decybersec.py` y `empaquetado/`; el paquete de 
 conserva el nombre `zapzap` para poder integrar sus versiones. El resto de la
 documentación, en [docs/](docs/README.md), es la de ZapZap.
 
+## Aviso
+
+Es un proyecto independiente, sin relación con WhatsApp ni con Meta. WhatsApp es
+una marca de su propietario.
+
 ## Licencia
+
+Versión modificada de ZapZap desde la 7.5.3 (diciembre de 2026).
 
 GPL-3.0 o posterior, igual que ZapZap. Ver [LICENSE](LICENSE).
