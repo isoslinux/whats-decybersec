@@ -22,6 +22,10 @@ git rev-parse -q --verify refs/heads/base-zapzap >/dev/null || git branch base-z
 COPIA="$(mktemp -d)"; trap 'rm -rf "$COPIA"' EXIT
 (cd / && git clone -q --depth 1 --branch "$NUEVA" "$ORIGEN" "$COPIA/codigo")
 rm -rf "$COPIA/codigo/.git"
+# Los flujos de GitHub de ZapZap no se integran: tendrían acceso a este
+# repositorio, y GitHub no deja que un flujo suba cambios en otros.
+rm -rf "$COPIA/codigo/.github/workflows"
+git archive refs/heads/base-zapzap .github/workflows | tar -x -C "$COPIA/codigo"
 export GIT_INDEX_FILE="$COPIA/indice"
 git --work-tree="$COPIA/codigo" add -A -f .
 ARBOL="$(git write-tree)"

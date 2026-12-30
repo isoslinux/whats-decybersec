@@ -52,8 +52,9 @@ con `Ctrl+P` o desde el icono de la bandeja.
 ## Actualizaciones
 
 - **Funciones de WhatsApp:** llegan solas, porque se carga WhatsApp Web.
-- **La aplicación:** `.github/workflows/whats-decybersec.yml` integra cada versión
-  estable nueva de ZapZap y publica los paquetes.
+- **La aplicación:** `.github/workflows/whats-decybersec.yml` propone cada
+  versión estable nueva de ZapZap en un pull request. Los paquetes se publican
+  solo cuando alguien lo revisa y lo fusiona con «Create a merge commit».
 
 ## Desarrollo
 
