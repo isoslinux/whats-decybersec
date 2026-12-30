@@ -26,7 +26,7 @@ Onde: `core/update_checker.py`, `ui.components.UpdateAvailablePopover`,
 
 ## Doações e links externos
 
-- Chat Limpio no contiene la pantalla ni los avisos de donación de ZapZap.
+- Whats-Decybersec no contiene la pantalla ni los avisos de donación de ZapZap.
 - Links externos passam por `open_external_url()`, que recusa esquemas não
   HTTPS e oferece copiar o endereço se `QDesktopServices` falhar.
 

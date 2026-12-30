@@ -10,9 +10,9 @@ TRABAJO="$(mktemp -d)"
 cd "$TRABAJO"
 bash "$RAIZ/empaquetado/instalar-arbol.sh" / AppImage
 
-export ARCH=x86_64 OUTPATH="$RAIZ/dist" OUTNAME="ChatLimpio-$VERSION-x86_64.AppImage"
-export DESKTOP=/usr/share/applications/io.github.isoslinux.ChatLimpio.desktop
-export ICON=/usr/share/icons/hicolor/scalable/apps/io.github.isoslinux.ChatLimpio.svg
+export ARCH=x86_64 OUTPATH="$RAIZ/dist" OUTNAME="WhatsDecybersec-$VERSION-x86_64.AppImage"
+export DESKTOP=/usr/share/applications/io.github.isoslinux.WhatsDecybersec.desktop
+export ICON=/usr/share/icons/hicolor/scalable/apps/io.github.isoslinux.WhatsDecybersec.svg
 export DEPLOY_OPENGL=1 DEPLOY_VULKAN=0 DEPLOY_PIPEWIRE=1 DEPLOY_PYTHON=1
 # Mesa de Ubuntu depende de LLVM: el AppImage pesa más, pero no falta nada.
 export I_WANT_FAT_APPIMAGE=1
@@ -27,11 +27,11 @@ cp -aL "/usr/lib/$PY" "$LIB/$PY"
 mkdir -p "$LIB/$PY/site-packages"
 cp -a /usr/lib/python3/dist-packages/PyQt6 "$LIB/$PY/site-packages/"
 
-"$QUICK_SHARUN" /usr/bin/chat-limpio /usr/lib/qt6/libexec/QtWebEngineProcess \
+"$QUICK_SHARUN" /usr/bin/whats-decybersec /usr/lib/qt6/libexec/QtWebEngineProcess \
   $LIB/libQt6Network.so* $LIB/libQt6Widgets.so* $LIB/libQt6PrintSupport.so* \
   $LIB/libQt6WebEngineWidgets.so* $LIB/libQt6WebEngineCore.so*
 mkdir -p AppDir/share
-cp -a /usr/share/chat-limpio AppDir/share/
+cp -a /usr/share/whats-decybersec AppDir/share/
 # Este Qt no busca sus datos donde los deja quick-sharun (igual que en ZapZap).
 test -x AppDir/bin/QtWebEngineProcess
 test -s AppDir/lib/qt6/resources/qtwebengine_resources.pak

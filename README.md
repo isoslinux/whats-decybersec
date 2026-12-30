@@ -1,4 +1,4 @@
-# Chat Limpio
+# Whats-Decybersec
 
 WhatsApp Web en su propia ventana para Linux, sin publicidad, sin peticiones de
 donación y sin barras añadidas: al abrirlo solo se ve WhatsApp.
@@ -11,8 +11,8 @@ WhatsApp ni a Meta.
 
 | Sistema | Paquete |
 |---|---|
-| Fedora | `sudo dnf install ./chat-limpio-*.noarch.rpm` |
-| Ubuntu 25.04 o posterior, Debian 13 | `sudo apt install ./chat-limpio_*_all.deb` |
+| Fedora | `sudo dnf install ./whats-decybersec-*.noarch.rpm` |
+| Ubuntu 25.04 o posterior, Debian 13 | `sudo apt install ./whats-decybersec_*_all.deb` |
 | Cualquier otra | Dar permiso de ejecución al `.AppImage` y abrirlo |
 
 En Fedora, los vídeos H.264 necesitan `libavcodec-freeworld`, de
@@ -27,12 +27,12 @@ con `Ctrl+P` o desde el icono de la bandeja.
 ## Actualizaciones
 
 - **Funciones de WhatsApp:** llegan solas, porque se carga WhatsApp Web.
-- **La aplicación:** `.github/workflows/chat-limpio.yml` integra cada versión
+- **La aplicación:** `.github/workflows/whats-decybersec.yml` integra cada versión
   estable nueva de ZapZap y publica los paquetes.
 
 ## Desarrollo
 
-Lo propio está en `zapzap/chat_limpio.py` y `empaquetado/`; el paquete de Python
+Lo propio está en `zapzap/whats_decybersec.py` y `empaquetado/`; el paquete de Python
 conserva el nombre `zapzap` para poder integrar sus versiones. El resto de la
 documentación, en [docs/](docs/README.md), es la de ZapZap.
 

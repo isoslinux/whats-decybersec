@@ -88,7 +88,6 @@ e na seção de testes de cada área.
 - `test_browser_account_lifecycle.py`
 - `test_browser_grid_view_ui.py`
 - `test_browser_page_button_ui.py`
-- `test_chat_limpio.py`
 - `test_check_box.py`
 - `test_clipboard_image_paste.py`
 - `test_custom_js_injection.py`
@@ -154,6 +153,7 @@ e na seção de testes de cada área.
 - `test_update_checker.py`
 - `test_web_load_and_input_routing.py`
 - `test_webengine_diagnostics.py`
+- `test_whats_decybersec.py`
 - `test_whatsapp_app_lock.py`
 - `test_whatsapp_session.py`
 - `test_whatsapp_smoke.py`

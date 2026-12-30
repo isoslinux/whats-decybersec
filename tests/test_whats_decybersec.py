@@ -5,7 +5,7 @@ from pathlib import Path
 
 from qt_test_case import QtTestCase
 
-from zapzap.chat_limpio import (
+from zapzap.whats_decybersec import (
     FIRST_RUN_DEFAULTS,
     FIRST_RUN_KEY,
     apply_first_run_defaults,
@@ -15,7 +15,7 @@ from zapzap.core.config.settings_manager import SettingsManager
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class ChatLimpioTests(QtTestCase):
+class WhatsDecybersecTests(QtTestCase):
     def setUp(self):
         for key in (FIRST_RUN_KEY, *FIRST_RUN_DEFAULTS):
             SettingsManager.remove(key)
@@ -45,7 +45,7 @@ class ChatLimpioTests(QtTestCase):
             capture_output=True, check=True,
             env={**__import__("os").environ, "LANGUAGE": "es"},
         )
-        self.assertIn("Chat Limpio", result.stdout)
+        self.assertIn("Whats-Decybersec", result.stdout)
         self.assertIn("Configura", result.stdout)
 
     def test_no_donation_requests_remain(self):

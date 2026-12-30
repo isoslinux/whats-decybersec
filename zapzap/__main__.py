@@ -1,8 +1,8 @@
-"""Chat Limpio executable module."""
+"""Whats-Decybersec executable module."""
 
 import sys
 
-from zapzap.chat_limpio import apply_first_run_defaults, install_branding
+from zapzap.whats_decybersec import apply_first_run_defaults, install_branding
 
 # Before the interface modules are imported: they bind gettext at import time.
 install_branding()

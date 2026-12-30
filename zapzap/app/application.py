@@ -67,8 +67,8 @@ def main():
 
     # QStandardPaths must know the stable application identity before the
     # managed WebEngine dictionary directory is resolved by SetupManager.
-    # Sin espacios: Qt forma con él la ruta D-Bus del contador del lanzador.
-    internal_name = zapzap.__appname__.replace(" ", "")
+    # Solo letras: Qt forma con él la ruta D-Bus del contador del lanzador.
+    internal_name = zapzap.__desktopid__.rsplit(".", 1)[-1]
     QCoreApplication.setApplicationName(internal_name)
     QCoreApplication.setOrganizationDomain(zapzap.__domain__)
 

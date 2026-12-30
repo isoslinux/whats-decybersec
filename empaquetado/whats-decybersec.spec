@@ -1,10 +1,12 @@
-Name:           chat-limpio
+Name:           whats-decybersec
 Version:        %{version_app}
 Release:        1
 Summary:        Cliente de escritorio limpio para WhatsApp Web
 License:        GPL-3.0-or-later
-URL:            https://github.com/isoslinux/chat-limpio
+URL:            https://github.com/isoslinux/whats-decybersec
 BuildArch:      noarch
+# Primer nombre que tuvo el paquete.
+Obsoletes:      chat-limpio <= 7.5.3
 
 Requires:       python3
 Requires:       python3-pyqt6
@@ -26,8 +28,8 @@ Versión modificada de ZapZap. Proyecto no afiliado a WhatsApp ni a Meta.
 bash %{raiz}/empaquetado/instalar-arbol.sh %{buildroot} RPM
 
 %files
-%license /usr/share/doc/chat-limpio/copyright
-/usr/bin/chat-limpio
-/usr/share/chat-limpio
-/usr/share/applications/io.github.isoslinux.ChatLimpio.desktop
-/usr/share/icons/hicolor/scalable/apps/io.github.isoslinux.ChatLimpio.svg
+%license /usr/share/doc/whats-decybersec/copyright
+/usr/bin/whats-decybersec
+/usr/share/whats-decybersec
+/usr/share/applications/io.github.isoslinux.WhatsDecybersec.desktop
+/usr/share/icons/hicolor/scalable/apps/io.github.isoslinux.WhatsDecybersec.svg

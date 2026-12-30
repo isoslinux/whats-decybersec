@@ -186,7 +186,7 @@ class CatalogOrphanTests(unittest.TestCase):
                     entry["msgid"]
                     for entry in parse_po_entries(catalog)
                     if entry["msgid"] and entry["msgid"] not in literals
-                    # Chat Limpio borra las donaciones del código pero deja los
+                    # Whats-Decybersec borra las donaciones del código pero deja los
                     # catálogos de ZapZap intactos para integrar sus versiones.
                     and entry["msgid"] not in upstream_only
                 )

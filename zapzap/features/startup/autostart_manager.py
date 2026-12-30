@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 class AutostartManager:
     CONFIG_PATH = QStandardPaths.writableLocation(
-        QStandardPaths.StandardLocation.ConfigLocation) + '/autostart/io.github.isoslinux.ChatLimpio.desktop'
+        QStandardPaths.StandardLocation.ConfigLocation) + '/autostart/io.github.isoslinux.WhatsDecybersec.desktop'
     IS_FLATPAK = QFileInfo(__file__).absolutePath().startswith('/app/')
 
     @staticmethod
@@ -167,14 +167,14 @@ class AutostartManager:
         """Creates a local autostart desktop entry."""
         desktop_entry_content = """[Desktop Entry]
 Version=1.0
-Name=Chat Limpio
+Name=Whats-Decybersec
 Comment=Cliente de escritorio para WhatsApp Web
-Exec=chat-limpio --hideStart %u
-Icon=io.github.isoslinux.ChatLimpio
+Exec=whats-decybersec --hideStart %u
+Icon=io.github.isoslinux.WhatsDecybersec
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
 Keywords=Whatsapp;Chat;Mensajes;
-StartupWMClass=chat-limpio
+StartupWMClass=whats-decybersec
 MimeType=x-scheme-handler/whatsapp
 Terminal=false
 SingleMainWindow=true
@@ -184,7 +184,7 @@ X-GNOME-SingleWindow=true"""
         appimage = os.environ.get("APPIMAGE")
         if appimage:
             desktop_entry_content = desktop_entry_content.replace(
-                "Exec=chat-limpio ", f'Exec="{appimage}" ', 1
+                "Exec=whats-decybersec ", f'Exec="{appimage}" ', 1
             )
 
         try:

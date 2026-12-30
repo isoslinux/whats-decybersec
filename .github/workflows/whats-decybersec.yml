@@ -1,4 +1,4 @@
-name: Chat Limpio
+name: Whats-Decybersec
 
 # Cada día busca una versión estable nueva de ZapZap; si la hay, la integra,
 # la prueba y publica los paquetes. WhatsApp Web se actualiza solo al abrirse.
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 
-concurrency: chat-limpio
+concurrency: whats-decybersec
 
 jobs:
   publicar:
@@ -54,7 +54,7 @@ jobs:
       - name: Probar
         if: steps.integrar.outputs.construir
         run: |
-          for prueba in chat_limpio unified_sidebar settings_lazy_loading \
+          for prueba in whats_decybersec unified_sidebar settings_lazy_loading \
               about_settings_ui notifications_settings_ui update_checker \
               global_mute single_instance_lock; do
             python3 -m unittest discover -s tests -q -p "test_$prueba.py"
@@ -69,5 +69,5 @@ jobs:
           git push origin HEAD:"$GITHUB_REF_NAME"
           gh release view "$version" >/dev/null 2>&1 \
             || gh release create "$version" --target "$(git rev-parse HEAD)" \
-                 --title "Chat Limpio $version" --notes "Basado en ZapZap $version."
+                 --title "Whats-Decybersec $version" --notes "Basado en ZapZap $version."
           gh release upload "$version" dist/*.deb dist/*.rpm dist/*.AppImage --clobber

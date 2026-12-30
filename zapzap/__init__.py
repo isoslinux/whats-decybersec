@@ -37,16 +37,16 @@ LIMITE_USERS = 5
 
 APP_PATH = QFileInfo(__file__).absolutePath()
 
-# --- Chat Limpio -----------------------------------------------------------
+# --- Whats-Decybersec -----------------------------------------------------------
 # Identidad propia. Va al final, sin tocar las líneas de arriba, para que la
 # versión y los datos de ZapZap se integren sin conflictos.
 __upstream__ = __appname__
 __upstream_url__ = 'https://github.com/rafatosta/zapzap'
-__appname__ = 'Chat Limpio'
+__appname__ = 'Whats-Decybersec'
 __domain__ = 'io.github.isoslinux'
-__desktopid__ = 'io.github.isoslinux.ChatLimpio'
-__appid__ = 'chat-limpio-application'
-__repository__ = 'isoslinux/chat-limpio'
+__desktopid__ = 'io.github.isoslinux.WhatsDecybersec'
+__appid__ = 'whats-decybersec-application'
+__repository__ = 'isoslinux/whats-decybersec'
 __website__ = f'https://github.com/{__repository__}'
 __bugreport__ = f'{__website__}/issues'
 __releases__ = f'{__website__}/releases'

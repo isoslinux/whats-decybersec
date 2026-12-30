@@ -1,4 +1,4 @@
-"""Lo propio de Chat Limpio sobre ZapZap: nombre visible y valores iniciales.
+"""Lo propio de Whats-Decybersec sobre ZapZap: nombre visible y valores iniciales.
 
 Se concentra aquí para que integrar versiones nuevas de ZapZap sea sencillo.
 """
@@ -7,7 +7,7 @@ import gettext
 
 from zapzap import __appname__, __upstream__
 
-FIRST_RUN_KEY = "chat_limpio/defaults_applied"
+FIRST_RUN_KEY = "whats_decybersec/defaults_applied"
 
 # Solo se ve WhatsApp: sin columna, menú ni asistente propios. Todo se puede
 # volver a activar en Configuración (Ctrl+P) y nunca se sobrescribe después.

@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
-Name=Chat Limpio
+Name=Whats-Decybersec
 Comment=Cliente de escritorio para WhatsApp Web
-Exec=chat-limpio %u
-Icon=io.github.isoslinux.ChatLimpio
+Exec=whats-decybersec %u
+Icon=io.github.isoslinux.WhatsDecybersec
 Type=Application
 Categories=Network;InstantMessaging;Chat;Qt;
 Keywords=WhatsApp;Chat;Mensajes;
-StartupWMClass=chat-limpio
+StartupWMClass=whats-decybersec
 MimeType=x-scheme-handler/whatsapp;
 Terminal=false
 SingleMainWindow=true
