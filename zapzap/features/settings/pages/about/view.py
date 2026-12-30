@@ -267,17 +267,11 @@ class AboutSettingsView(SettingsPage):
             _("Report bugs or suggest improvements on GitHub."),
             card,
         )
-        self.donate_row = AboutActionRow(
-            _("Support ZapZap"),
-            _("Learn how to contribute to the project's development."),
-            card,
-        )
 
         for row in (
             self.update_row,
             self.homepage_row,
             self.issue_row,
-            self.donate_row,
         ):
             card.add_action(row)
 

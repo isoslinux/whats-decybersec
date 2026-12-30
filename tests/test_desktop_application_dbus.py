@@ -95,7 +95,7 @@ class DesktopApplicationDBusTests(unittest.TestCase):
 
         self.bus.registerService.assert_called_once_with(__desktopid__)
         self.bus.registerObject.assert_called_once_with(
-            "/com/rtosta/zapzap",
+            "/io/github/isoslinux/ChatLimpio",
             self.integration,
             QDBusConnection.RegisterOption.ExportAdaptors,
         )

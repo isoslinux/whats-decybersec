@@ -174,6 +174,10 @@ class CatalogOrphanTests(unittest.TestCase):
         # String literals, not only _() calls: f-strings and dynamic lookups
         # such as _(label) use translated texts that xgettext cannot see.
         literals = self.code_literals()
+        upstream_only = set(
+            (REPOSITORY_ROOT / "tests" / "upstream_only_strings.txt")
+            .read_text(encoding="utf-8").splitlines()
+        )
         catalogs = sorted((REPOSITORY_ROOT / "po").glob("*.po"))
         catalogs.append(REPOSITORY_ROOT / "po" / "zapzap.pot")
         for catalog in catalogs:
@@ -182,6 +186,9 @@ class CatalogOrphanTests(unittest.TestCase):
                     entry["msgid"]
                     for entry in parse_po_entries(catalog)
                     if entry["msgid"] and entry["msgid"] not in literals
+                    # Chat Limpio borra las donaciones del código pero deja los
+                    # catálogos de ZapZap intactos para integrar sus versiones.
+                    and entry["msgid"] not in upstream_only
                 )
                 self.assertEqual(orphans, [])
 

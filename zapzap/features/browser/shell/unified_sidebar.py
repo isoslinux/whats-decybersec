@@ -39,7 +39,6 @@ ZAPZAP_ITEMS = (
     "grid_view",
     "new_account",
     "downloads",
-    "donations",
     "flatpak_help",
 )
 ZAPZAP_ICONS = {
@@ -48,7 +47,6 @@ ZAPZAP_ICONS = {
     "grid_view": "view_grid",
     "new_account": "new_account",
     "downloads": "download",
-    "donations": "donation_heart",
     "flatpak_help": "flatpak_help",
 }
 # A finished download keeps its button this long, so the file can be opened.
@@ -62,7 +60,6 @@ def zapzap_item_label(item):
         "grid_view": _("Grid view"),
         "new_account": _("New account"),
         "downloads": _("Downloads"),
-        "donations": _("Support ZapZap"),
         "flatpak_help": _("Flatpak sandbox help"),
     }
     return labels.get(item, item)
@@ -156,7 +153,6 @@ class UnifiedSidebarController:
             "grid_view": getattr(browser, "btn_grid_view", None),
             "new_account": browser.btn_new_account,
             "downloads": browser.btn_downloads,
-            "donations": browser.btn_donations,
             "flatpak_help": getattr(browser, "btn_flatpak_help", None),
         }.get(item)
 
@@ -171,7 +167,6 @@ class UnifiedSidebarController:
             getattr(browser, "btn_flatpak_help", None),
             browser.btn_whatsapp_lock,
             getattr(browser, "btn_grid_view", None),
-            browser.btn_donations,
             browser.btn_update_available if browser.update_available() else None,
             browser.line_2,
             browser.btn_mute,

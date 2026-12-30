@@ -13,7 +13,6 @@ from zapzap import (
     __appname__,
     __author__,
     __bugreport__,
-    __donationPage__,
     __downloadPage__,
     __licence__,
     __version__,
@@ -39,7 +38,6 @@ class AboutSettingsModel:
             "website": __website__,
             "download": __downloadPage__,
             "bug_report": __bugreport__,
-            "donation": __donationPage__,
         }
 
     @property

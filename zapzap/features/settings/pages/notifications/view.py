@@ -26,7 +26,6 @@ class NotificationsSettingsView(SettingsPage):
 
     def _setup_ui(self):
         self._add_notifications_section()
-        self._add_messages_section()
 
     def _add_notifications_section(self):
         section = self._create_section(
@@ -83,24 +82,6 @@ class NotificationsSettingsView(SettingsPage):
         # Kept outside the dependent group: the tone plays even when desktop
         # notifications are disabled.
         card.add_row(self.respect_dnd)
-        section.layout().addWidget(card)
-        self.add_section(section)
-
-    def _add_messages_section(self):
-        section = self._create_section(
-            _("ZapZap messages"),
-            _("Control occasional messages shown by the application itself."),
-        )
-        card = SettingsCard()
-        self.donationMessage = SettingsSwitchRow(
-            _("Support reminders"),
-            _(
-                "Occasionally show messages supporting ZapZap's "
-                "development."
-            ),
-        )
-        self._configure_accessibility(self.donationMessage)
-        card.add_row(self.donationMessage)
         section.layout().addWidget(card)
         self.add_section(section)
 

@@ -137,10 +137,6 @@ class WhatsAppAppLockTests(QtTestCase):
         layout = browser.layout_2
         self.assertLess(layout.indexOf(browser.btn_new_chat), layout.indexOf(button))
         self.assertLess(layout.indexOf(button), layout.indexOf(browser.btn_grid_view))
-        self.assertLess(
-            layout.indexOf(browser.btn_grid_view),
-            layout.indexOf(browser.btn_donations),
-        )
 
     def test_sidebar_text_uses_the_runtime_translation_catalog(self):
         window = self._window(())

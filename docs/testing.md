@@ -88,6 +88,7 @@ e na seção de testes de cada área.
 - `test_browser_account_lifecycle.py`
 - `test_browser_grid_view_ui.py`
 - `test_browser_page_button_ui.py`
+- `test_chat_limpio.py`
 - `test_check_box.py`
 - `test_clipboard_image_paste.py`
 - `test_custom_js_injection.py`
@@ -99,7 +100,6 @@ e na seção de testes de cada área.
 - `test_display_backend.py`
 - `test_do_not_disturb_monitor.py`
 - `test_documentation_structure.py`
-- `test_donations_page.py`
 - `test_download_settings.py`
 - `test_external_link_lifecycle.py`
 - `test_flatpak_temp_dir.py`

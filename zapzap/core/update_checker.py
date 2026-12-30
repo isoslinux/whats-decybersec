@@ -13,20 +13,22 @@ from urllib.parse import urlparse
 from PyQt6.QtCore import QObject, QUrl, pyqtSignal
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
-from zapzap import __version__
+from zapzap import __repository__, __version__
 from zapzap.core.environment.environment_detector import EnvironmentDetector
 
 
 logger = logging.getLogger(__name__)
 
 LATEST_STABLE_RELEASE_URL = (
-    "https://api.github.com/repos/rafatosta/zapzap/releases/latest"
+    f"https://api.github.com/repos/{__repository__}/releases/latest"
 )
-OFFICIAL_REPOSITORY = "rafatosta/zapzap"
+OFFICIAL_REPOSITORY = __repository__
 OFFICIAL_PROVIDER = "GitHub Actions"
 MANUAL_UPDATE_PACKAGING = frozenset(
     {
+        "AppImage",
         "DEB",
+        "RPM",
         "macOS",
         "Windows x86_64 (exe)",
         "Windows arm64 (exe)",
@@ -80,7 +82,7 @@ def _official_release_url(value) -> str:
     if not isinstance(value, str):
         return ""
     parsed = urlparse(value.strip())
-    expected_prefix = "/rafatosta/zapzap/releases/"
+    expected_prefix = f"/{__repository__}/releases/"
     if (
         parsed.scheme.casefold() != "https"
         or parsed.hostname != "github.com"

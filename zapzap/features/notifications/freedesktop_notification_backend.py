@@ -109,7 +109,7 @@ class IconRenderer:
         try:
             icon = TrayIcon.getIcon()
             pixmap = icon.pixmap(QSize(128, 128))
-            path = os.path.join(cls.temp_dir(), "com.rtosta.zapzap.png")
+            path = os.path.join(cls.temp_dir(), "io.github.isoslinux.ChatLimpio.png")
             pixmap.save(path)
             return path
         except Exception:

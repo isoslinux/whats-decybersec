@@ -1,7 +1,7 @@
 # Aviso de versão, doações e links externos
 
 Onde: `core/update_checker.py`, `ui.components.UpdateAvailablePopover`,
-`features/donation/`, `features/alerts/external_url.py`.
+`features/alerts/external_url.py`.
 
 ## Verificação passiva de versão
 
@@ -26,17 +26,10 @@ Onde: `core/update_checker.py`, `ui.components.UpdateAvailablePopover`,
 
 ## Doações e links externos
 
-- Uma única `DonationsPageController`, página da pilha do
-  `BrowserController`; todas as entradas chamam
-  `MainWindowController.open_donations()` e nenhuma recria ou navega uma
-  `WebView`. Fechar ou `Esc` volta à conta ou grade anterior.
-- `donation_methods()` lista GitHub Sponsors, Pix, PayPal, Wise e Ko-fi com
-  URLs HTTPS centralizadas em `zapzap.__init__`. Nada de chave Pix, QR code ou
-  dado de pagamento na UI.
+- Chat Limpio no contiene la pantalla ni los avisos de donación de ZapZap.
 - Links externos passam por `open_external_url()`, que recusa esquemas não
   HTTPS e oferece copiar o endereço se `QDesktopServices` falhar.
 
 ## Testes
 
-`test_update_checker.py`, `test_donations_page.py`,
-`test_about_settings_ui.py`.
+`test_update_checker.py`, `test_about_settings_ui.py`.

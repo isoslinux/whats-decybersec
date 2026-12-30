@@ -73,7 +73,6 @@ packages = [
   "zapzap.features.alerts",
   "zapzap.features.customizations",
   "zapzap.features.dictionaries",
-  "zapzap.features.donation",
   "zapzap.features.downloads",
   "zapzap.features.downloads.ui",
   "zapzap.features.initial_setup",

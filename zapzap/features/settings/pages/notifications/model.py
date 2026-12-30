@@ -63,11 +63,3 @@ class NotificationsSettingsModel:
     def show_message_preview(self, value: bool) -> None:
         self._settings.show_message_preview = value
 
-    @property
-    def donation_message_enabled(self) -> bool:
-        """Whether ZapZap donation/support reminders are enabled."""
-        return self._settings.donation_message_enabled
-
-    @donation_message_enabled.setter
-    def donation_message_enabled(self, value: bool) -> None:
-        self._settings.donation_message_enabled = value

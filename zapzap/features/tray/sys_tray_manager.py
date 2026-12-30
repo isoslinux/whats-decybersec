@@ -68,7 +68,6 @@ class SysTrayManager:
                 _("Unmute") if SystemSettings().audio_muted else _("Mute")
             ),
             "settings": QAction(_("Settings")),
-            "donation": QAction(_("Support ZapZap")),
             "exit": QAction(_("Quit")),
         }
 
@@ -80,7 +79,6 @@ class SysTrayManager:
         tray_menu.addAction(self._actions["monitoring"])
         tray_menu.addAction(self._actions["mute"])
         tray_menu.addAction(self._actions["settings"])
-        tray_menu.addAction(self._actions["donation"])
         tray_menu.addSeparator()
         tray_menu.addAction(self._actions["exit"])
         return tray_menu
@@ -174,8 +172,6 @@ class SysTrayManager:
         )
         instance._actions["settings"].triggered.connect(
             lambda: instance._open_settings(main_window))
-        instance._actions["donation"].triggered.connect(
-            lambda: instance._open_donations(main_window))
         instance._actions["exit"].triggered.connect(main_window.request_quit)
 
     def _disconnect_window_actions(self):
@@ -186,7 +182,6 @@ class SysTrayManager:
             self._actions["monitoring"].triggered,
             self._actions["mute"].triggered,
             self._actions["settings"].triggered,
-            self._actions["donation"].triggered,
             self._actions["exit"].triggered,
         ):
             try:
@@ -218,12 +213,6 @@ class SysTrayManager:
     def _open_accounts(self, main_window):
         """Show the native account overview and bring its window forward."""
         main_window.browser.show_grid_view()
-        main_window.restore_window()
-        main_window.activateWindow()
-        main_window.raise_()
-
-    def _open_donations(self, main_window):
-        main_window.open_donations()
         main_window.restore_window()
         main_window.activateWindow()
         main_window.raise_()

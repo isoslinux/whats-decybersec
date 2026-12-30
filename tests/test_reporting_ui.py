@@ -165,7 +165,7 @@ class ReportingUiTests(QtTestCase):
         self.assertEqual(len(browser_calls), 1)
         self.assertTrue(
             browser_calls[0][0].startswith(
-                "https://github.com/rafatosta/zapzap/issues/new?title="
+                "https://github.com/isoslinux/chat-limpio/issues/new?title="
             )
         )
         self.assertEqual(browser_calls[0][1], {"new": 2, "autoraise": True})

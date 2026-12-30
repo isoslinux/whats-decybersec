@@ -864,7 +864,7 @@ class MainWindowController(MainWindowView):
         # the same screen position. During a double-click, the first click opens
         # Settings and the second click may hit Quit before the panel is fully
         # perceived as open, closing the app without an application log.
-        guarded_buttons = (settings.btn_quit, settings.btn_donate)
+        guarded_buttons = (settings.btn_quit,)
         for button in guarded_buttons:
             button.setEnabled(False)
 
@@ -905,14 +905,6 @@ class MainWindowController(MainWindowView):
     def open_update_release_notes(self, url):
         """Open release notes accepted by the update checker's URL policy."""
         return open_external_url(url, self._window_host)
-
-    def open_donations(self):
-        """Open the single native donations route from any application entry."""
-        if self.app_settings is not None:
-            self.close_settings()
-        else:
-            self.stackedWidget.setCurrentWidget(self.browser)
-        return self.browser.show_donations()
 
     def open_download_settings(self):
         """Open Settings directly on the language/download settings page."""

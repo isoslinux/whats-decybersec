@@ -2,7 +2,7 @@ import gettext
 import os
 from PyQt6.QtCore import QLocale
 
-from zapzap import APP_PATH, __appname__
+from zapzap import APP_PATH
 from zapzap.core.config.settings_manager import SettingsManager
 
 
@@ -86,9 +86,9 @@ class TranslationManager:
                 locale_candidates.append(qt_locale)
 
         gettext.bindtextdomain(
-            __appname__.lower(), TranslationManager._locale_dir
+            TranslationManager._domain, TranslationManager._locale_dir
         )
-        gettext.textdomain(__appname__.lower())
+        gettext.textdomain(TranslationManager._domain)
 
         # Keep order, remove duplicates.
         seen = set()
@@ -100,7 +100,7 @@ class TranslationManager:
             normalized_candidates.append(locale)
 
         translation = gettext.translation(
-            __appname__.lower(),
+            TranslationManager._domain,
             localedir=TranslationManager._locale_dir,
             languages=normalized_candidates or None,
             fallback=True,

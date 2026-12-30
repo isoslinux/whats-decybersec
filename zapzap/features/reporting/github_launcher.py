@@ -10,6 +10,7 @@ from PyQt6.QtCore import QProcess, QUrl, QUrlQuery
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import QApplication
 
+from zapzap import __bugreport__
 from zapzap.core.reporting.markdown import ReportMarkdownFormatter
 from zapzap.core.reporting.model import ReportDocument
 
@@ -17,7 +18,7 @@ from zapzap.core.reporting.model import ReportDocument
 class GitHubReportLauncher:
     """Local handoff only: no report content is transmitted by ZapZap."""
 
-    NEW_ISSUE_URL = "https://github.com/rafatosta/zapzap/issues/new"
+    NEW_ISSUE_URL = f"{__bugreport__}/new"
 
     def __init__(
         self,

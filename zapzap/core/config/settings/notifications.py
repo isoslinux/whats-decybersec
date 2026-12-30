@@ -26,7 +26,6 @@ class NotificationSettings(BaseSettings):
     _SOUND = ("notification/sound", True)
     _RESPECT_DND = ("notification/respect_dnd", True)
     # This legacy key stores whether reminders are hidden, despite its name.
-    _DONATION_MESSAGE_HIDDEN = ("notification/donation_message", False)
 
     @property
     def enabled(self) -> bool:
@@ -78,11 +77,3 @@ class NotificationSettings(BaseSettings):
         self._set_bool(self._RESPECT_DND, value)
         notification_settings_events.respect_dnd_changed.emit()
 
-    @property
-    def donation_message_enabled(self) -> bool:
-        """Whether support reminders may be shown."""
-        return not self._get_bool(self._DONATION_MESSAGE_HIDDEN)
-
-    @donation_message_enabled.setter
-    def donation_message_enabled(self, value: bool) -> None:
-        self._set_bool(self._DONATION_MESSAGE_HIDDEN, not value)

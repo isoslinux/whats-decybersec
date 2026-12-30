@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 class AutostartManager:
     CONFIG_PATH = QStandardPaths.writableLocation(
-        QStandardPaths.StandardLocation.ConfigLocation) + '/autostart/com.rtosta.zapzap.desktop'
+        QStandardPaths.StandardLocation.ConfigLocation) + '/autostart/io.github.isoslinux.ChatLimpio.desktop'
     IS_FLATPAK = QFileInfo(__file__).absolutePath().startswith('/app/')
 
     @staticmethod
@@ -167,22 +167,30 @@ class AutostartManager:
         """Creates a local autostart desktop entry."""
         desktop_entry_content = """[Desktop Entry]
 Version=1.0
-Name=ZapZap
-Comment[pt_BR]=Whatsapp Desktop para Linux
-Comment=Whatsapp Desktop for Linux
-Exec=zapzap %u --hideStart
-Icon=com.rtosta.zapzap
+Name=Chat Limpio
+Comment=Cliente de escritorio para WhatsApp Web
+Exec=chat-limpio --hideStart %u
+Icon=io.github.isoslinux.ChatLimpio
 Type=Application
 Categories=Chat;Network;InstantMessaging;Qt;
-Keywords=Whatsapp;Chat;ZapZap;
-StartupWMClass=zapzap
+Keywords=Whatsapp;Chat;Mensajes;
+StartupWMClass=chat-limpio
 MimeType=x-scheme-handler/whatsapp
 Terminal=false
 SingleMainWindow=true
 X-GNOME-UsesNotifications=true
 X-GNOME-SingleWindow=true"""
+        # El AppImage no está en el PATH: se arranca por su ruta real.
+        appimage = os.environ.get("APPIMAGE")
+        if appimage:
+            desktop_entry_content = desktop_entry_content.replace(
+                "Exec=chat-limpio ", f'Exec="{appimage}" ', 1
+            )
 
         try:
+            os.makedirs(
+                os.path.dirname(AutostartManager.CONFIG_PATH), exist_ok=True
+            )
             with open(AutostartManager.CONFIG_PATH, 'w') as file:
                 file.write(desktop_entry_content)
         except Exception as e:

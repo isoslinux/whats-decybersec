@@ -108,11 +108,6 @@ class NativeTitlebarThemeTests(unittest.TestCase):
                 "get_current_color_scheme",
                 return_value=Qt.ColorScheme.Dark,
             ),
-            patch.object(
-                application_module.DonationController,
-                "should_show",
-                return_value=False,
-            ),
         ):
             window = application_module.create_main_window()
 

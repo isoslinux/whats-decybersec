@@ -1,0 +1,73 @@
+name: Chat Limpio
+
+# Cada día busca una versión estable nueva de ZapZap; si la hay, la integra,
+# la prueba y publica los paquetes. WhatsApp Web se actualiza solo al abrirse.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: chat-limpio
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    container:
+      image: ubuntu:26.04
+      options: --shm-size=1g --security-opt seccomp=unconfined --cap-add SYS_PTRACE
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QT_QPA_PLATFORM: offscreen
+      QTWEBENGINE_DISABLE_SANDBOX: "1"
+      LC_ALL: C.UTF-8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Dependencias básicas
+        run: apt-get update -qq && apt-get install -y -qq git ca-certificates
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Integrar ZapZap
+        id: integrar
+        run: |
+          git config --global --add safe.directory "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          codigo=0; bash empaquetado/integrar-zapzap.sh || codigo=$?
+          [ "$codigo" = 0 ] || [ "$codigo" = 10 ] || exit "$codigo"
+          if [ "$codigo" = 0 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "construir=si" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Dependencias
+        if: steps.integrar.outputs.construir
+        run: |
+          bash empaquetado/dependencias-ubuntu.sh
+          apt-get install -y -qq rpm gh
+          wget -qO /usr/local/bin/quick-sharun \
+            https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/main/useful-tools/quick-sharun.sh
+          chmod +x /usr/local/bin/quick-sharun
+      - name: Probar
+        if: steps.integrar.outputs.construir
+        run: |
+          for prueba in chat_limpio unified_sidebar settings_lazy_loading \
+              about_settings_ui notifications_settings_ui update_checker \
+              global_mute single_instance_lock; do
+            python3 -m unittest discover -s tests -q -p "test_$prueba.py"
+          done
+      - name: Construir y publicar
+        if: steps.integrar.outputs.construir
+        run: |
+          bash empaquetado/deb.sh
+          bash empaquetado/rpm.sh
+          bash empaquetado/appimage.sh
+          version="$(sed -n "s/^__version__ = '\(.*\)'/\1/p" zapzap/__init__.py)"
+          git push origin HEAD:"$GITHUB_REF_NAME"
+          gh release view "$version" >/dev/null 2>&1 \
+            || gh release create "$version" --target "$(git rev-parse HEAD)" \
+                 --title "Chat Limpio $version" --notes "Basado en ZapZap $version."
+          gh release upload "$version" dist/*.deb dist/*.rpm dist/*.AppImage --clobber

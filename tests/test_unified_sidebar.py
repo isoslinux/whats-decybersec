@@ -287,7 +287,7 @@ class UnifiedSidebarLayoutTests(QtTestCase):
         self.assertNotIn(sidebar.btn_profile, shown)
         # Rare actions moved to "More"; WhatsApp already has "New chat".
         for button in (browser.btn_new_chat, browser.btn_new_chat_number,
-                       browser.btn_whatsapp_lock, browser.btn_donations,
+                       browser.btn_whatsapp_lock,
                        browser.btn_downloads):
             self.assertNotIn(button, shown)
         self.assertTrue(browser.account_runtimes()[0].button._show_unread_count)
@@ -327,7 +327,7 @@ class UnifiedSidebarLayoutTests(QtTestCase):
         names = [action.objectName() for action in menu.actions()]
         for expected in ("more_channels", "more_settings", "more_new_chat_number",
                          "more_whatsapp_lock", "more_grid_view", "more_new_account",
-                         "more_downloads", "more_donations"):
+                         "more_downloads"):
             self.assertIn(expected, names)
 
         pins = menu.findChild(type(menu), "unified_sidebar_pin_menu")
@@ -390,8 +390,6 @@ class UnifiedSidebarSettingsTests(QtTestCase):
         self.assertEqual(settings.unified_sidebar_pinned, ["grid_view", "media"])
         settings.unified_sidebar_pinned = []
         self.assertEqual(settings.unified_sidebar_pinned, [])
-        settings.unified_sidebar_pinned = ["donations"]
-        self.assertEqual(settings.unified_sidebar_pinned, ["donations"])
 
 
 if __name__ == "__main__":

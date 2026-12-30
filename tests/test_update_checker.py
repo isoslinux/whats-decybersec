@@ -48,6 +48,8 @@ class VersionComparisonTests(unittest.TestCase):
 class UpdatePolicyTests(unittest.TestCase):
     def test_only_real_official_manual_packages_are_checked(self):
         expected = {
+            "AppImage",
+            "RPM",
             "DEB",
             "macOS",
             "Windows x86_64 (exe)",
@@ -61,7 +63,7 @@ class UpdatePolicyTests(unittest.TestCase):
                     UpdatePolicy.should_check(
                         "Official",
                         "GitHub Actions",
-                        "rafatosta/zapzap",
+                        "isoslinux/chat-limpio",
                         packaging,
                     )
                 )
@@ -70,9 +72,7 @@ class UpdatePolicyTests(unittest.TestCase):
         managed = (
             "Flatpak",
             "Snap",
-            "RPM",
             "Copr",
-            "AppImage",
             "Python Package (whl)",
         )
         for packaging in managed:
@@ -81,7 +81,7 @@ class UpdatePolicyTests(unittest.TestCase):
                     UpdatePolicy.should_check(
                         "Official",
                         "GitHub Actions",
-                        "rafatosta/zapzap",
+                        "isoslinux/chat-limpio",
                         packaging,
                     )
                 )
@@ -92,13 +92,13 @@ class UpdatePolicyTests(unittest.TestCase):
                     UpdatePolicy.should_check(
                         channel,
                         "GitHub Actions",
-                        "rafatosta/zapzap",
+                        "isoslinux/chat-limpio",
                         "DEB",
                     )
                 )
         self.assertFalse(
             UpdatePolicy.should_check(
-                "Official", "Other", "rafatosta/zapzap", "DEB"
+                "Official", "Other", "isoslinux/chat-limpio", "DEB"
             )
         )
         self.assertFalse(
@@ -116,7 +116,7 @@ class ReleaseResponseTests(unittest.TestCase):
             "draft": False,
             "prerelease": False,
             "published_at": "2026-08-07T12:30:00Z",
-            "html_url": "https://github.com/rafatosta/zapzap/releases/tag/v7.5",
+            "html_url": "https://github.com/isoslinux/chat-limpio/releases/tag/v7.5",
         }
         release.update(overrides)
         return json.dumps(release).encode()
@@ -127,7 +127,7 @@ class ReleaseResponseTests(unittest.TestCase):
             StableRelease(
                 "7.5",
                 date(2026, 8, 7),
-                "https://github.com/rafatosta/zapzap/releases/tag/v7.5",
+                "https://github.com/isoslinux/chat-limpio/releases/tag/v7.5",
             ),
         )
 
@@ -135,7 +135,7 @@ class ReleaseResponseTests(unittest.TestCase):
         release = parse_stable_release(
             self._payload(
                 published_at="not-a-date",
-                html_url="https://example.com/rafatosta/zapzap/releases/tag/v7.5",
+                html_url="https://example.com/isoslinux/chat-limpio/releases/tag/v7.5",
             )
         )
 
@@ -322,7 +322,7 @@ class UpdateUiTests(QtTestCase):
                     "7.5",
                     True,
                     date(2026, 8, 7),
-                    "https://github.com/rafatosta/zapzap/releases/tag/v7.5",
+                    "https://github.com/isoslinux/chat-limpio/releases/tag/v7.5",
                 )
             )
             button = window.browser.btn_update_available
@@ -345,11 +345,11 @@ class UpdateUiTests(QtTestCase):
         opener.assert_called_once()
         self.assertEqual(
             opener.call_args.args[0],
-            "https://rtosta.com/zapzap/#download",
+            "https://github.com/isoslinux/chat-limpio/releases/latest",
         )
 
     def test_release_notes_action_opens_only_the_validated_release_url(self):
-        release_url = "https://github.com/rafatosta/zapzap/releases/tag/v7.5"
+        release_url = "https://github.com/isoslinux/chat-limpio/releases/tag/v7.5"
         opener = Mock(return_value=True)
         with patch(
             "zapzap.app.main_window_controller.open_external_url", opener
@@ -421,7 +421,7 @@ class UpdateUiTests(QtTestCase):
 
         self.assertEqual(
             opener.call_args.args[0].toString(),
-            "https://rtosta.com/zapzap/#download",
+            "https://github.com/isoslinux/chat-limpio/releases/latest",
         )
 
 

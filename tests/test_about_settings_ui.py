@@ -5,7 +5,7 @@ import unittest
 from PyQt6.QtWidgets import QApplication, QPushButton
 
 from qt_test_case import QtTestCase
-from zapzap import __version__
+from zapzap import __appname__, __version__
 from zapzap.features.settings.pages.about.controller import AboutSettingsController
 from zapzap.features.settings.pages.about.model import AboutSettingsModel
 from zapzap.features.settings.pages.about.view import AboutSettingsView
@@ -16,7 +16,7 @@ class AboutSettingsUiTests(QtTestCase):
     def test_project_actions_are_full_clickable_rows_without_visible_urls(self):
         page = AboutSettingsController()
 
-        for row in (page.homepage_row, page.issue_row, page.donate_row):
+        for row in (page.homepage_row, page.issue_row):
             self.assertIsInstance(row, QPushButton)
             self.assertTrue(row.accessibleName())
             self.assertNotIn("http", row.description_label.text())
@@ -36,7 +36,7 @@ class AboutSettingsUiTests(QtTestCase):
     def test_system_information_contains_runtime_versions(self):
         information = AboutSettingsModel().system_information
 
-        self.assertIn(f"ZapZap {__version__}", information)
+        self.assertIn(f"{__appname__} {__version__}", information)
         self.assertIn("Qt:", information)
         self.assertIn("PyQt:", information)
         self.assertIn("Python:", information)

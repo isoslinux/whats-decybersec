@@ -222,13 +222,6 @@ class BrowserSidebar(QFrame):
         self.btn_whatsapp_lock.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.layout_2.addWidget(self.btn_whatsapp_lock)
 
-        self.btn_donations = BrowserSidebarButton(
-            "btn_donations",
-            self,
-        )
-        self.btn_donations.setCheckable(True)
-        self.layout_2.addWidget(self.btn_donations)
-
         self.btn_update_available = UpdateIndicatorButton(
             self,
         )
@@ -327,11 +320,6 @@ class BrowserSidebar(QFrame):
         self.btn_whatsapp_lock.setAccessibleName(_("WhatsApp lock"))
         self.btn_whatsapp_lock.setAccessibleDescription(
             _("Lock or configure WhatsApp Web app lock")
-        )
-        self.btn_donations.setToolTip(_("Support ZapZap"))
-        self.btn_donations.setAccessibleName(_("Open donations page"))
-        self.btn_donations.setAccessibleDescription(
-            _("Show ways to support ZapZap development.")
         )
         self.btn_mute.setToolTip(_("Mute"))
         self.btn_mute.setAccessibleName(_("Mute"))

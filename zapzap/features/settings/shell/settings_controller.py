@@ -174,12 +174,6 @@ class SettingsController(SettingsView):
                 "PerformanceExperimentalSettingsController",
             ),
             SettingsPageDescriptor(
-                "debugging",
-                _("Report a problem"),
-                "zapzap.features.settings.pages.debugging.controller",
-                "DebuggingSettingsController",
-            ),
-            SettingsPageDescriptor(
                 self.ABOUT_PAGE_ID,
                 _("About"),
                 "zapzap.features.settings.pages.about.controller",
@@ -211,7 +205,6 @@ class SettingsController(SettingsView):
             Qt.ShortcutContext.WidgetWithChildrenShortcut
         )
         self.close_shortcut.activated.connect(window.close_settings)
-        self.btn_donate.clicked.connect(window.open_donations)
 
     def _ensure_page(self, page_id):
         page = self._page_instances.get(page_id)

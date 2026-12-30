@@ -6,6 +6,7 @@ from PyQt6.QtCore import QTimer, QUrl
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import QApplication
 
+from zapzap import __upstream__, __upstream_url__
 from zapzap.features.alerts.alert_manager import AlertManager
 from zapzap.features.settings.pages.about.model import AboutSettingsModel
 from zapzap.features.settings.pages.about.view import AboutSettingsView
@@ -41,9 +42,6 @@ class AboutSettingsController(AboutSettingsView):
         self.issue_row.clicked.connect(
             lambda: self._open_project_link(links["bug_report"])
         )
-        self.donate_row.clicked.connect(
-            self._open_donations
-        )
         self.license_row.clicked.connect(self._show_license)
         self.credits_row.clicked.connect(self._show_credits)
         self.copy_system_info_button.clicked.connect(self._copy_system_information)
@@ -73,17 +71,15 @@ class AboutSettingsController(AboutSettingsView):
             _(
                 "Created and maintained by {author}. Thanks to everyone who "
                 "contributes translations, code, testing, and feedback."
-            ).format(author=self.model.author_name),
+            ).format(author=self.model.author_name)
+            + "\n\n"
+            + f"{self.model.app_name} es una versión modificada de "
+            f"{__upstream__} ({__upstream_url__}).",
         )
 
     @staticmethod
     def _open_project_link(url):
         QDesktopServices.openUrl(QUrl(url))
-
-    @staticmethod
-    def _open_donations():
-        window = QApplication.instance().getWindow()
-        return window.open_donations()
 
     def bind_update_state(self, update_state):
         """Consume the same session state as the main-window indicator."""

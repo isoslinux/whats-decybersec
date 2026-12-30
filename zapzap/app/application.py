@@ -4,8 +4,7 @@ import sys
 
 import zapzap
 from PyQt6.QtCore import QCoreApplication, QTimer
-from PyQt6.QtCore import QUrl
-from PyQt6.QtGui import QDesktopServices, QGuiApplication
+from PyQt6.QtGui import QGuiApplication
 
 from zapzap.app.proxy_password_prompt import ask_for_proxy_password
 from zapzap.app.single_application import SingleApplication
@@ -20,7 +19,6 @@ from zapzap.app.window_lifecycle import ClientSideWindowHost
 from zapzap.core.diagnostics import crash_handler
 from zapzap.assets.icons.tray_icon import TrayIcon
 from zapzap.core.environment.proxy_manager import ProxyManager
-from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.config.settings.appearance import AppearanceSettings
 from zapzap.core.config.settings.system import SystemSettings
 from zapzap.core.environment.setup_manager import SetupManager
@@ -28,7 +26,6 @@ from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.core.update_checker import UpdateChecker, UpdateState
 from zapzap.core.i18n.translation_manager import TranslationManager
 from zapzap.features.initial_setup.controller import InitialSetupController
-from zapzap.features.donation.controller import DonationController
 from zapzap.features.dictionaries.system_dictionary_provisioner import (
     SystemDictionaryProvisioner,
 )
@@ -58,8 +55,6 @@ def create_main_window(
         if appearance.csr_enabled
         else content
     )
-    if DonationController.should_show():
-        DonationController.showMessage(parent=window)
     return window
 
 
@@ -72,7 +67,9 @@ def main():
 
     # QStandardPaths must know the stable application identity before the
     # managed WebEngine dictionary directory is resolved by SetupManager.
-    QCoreApplication.setApplicationName(zapzap.__appname__)
+    # Sin espacios: Qt forma con él la ruta D-Bus del contador del lanzador.
+    internal_name = zapzap.__appname__.replace(" ", "")
+    QCoreApplication.setApplicationName(internal_name)
     QCoreApplication.setOrganizationDomain(zapzap.__domain__)
 
     SetupManager.apply()
@@ -97,7 +94,7 @@ def main():
     # Define application attributes
     app = SingleApplication(
         zapzap.__appid__, sys.argv + SetupManager.get_argv())
-    app.setApplicationName(zapzap.__appname__)
+    app.setApplicationName(internal_name)
     app.setApplicationVersion(zapzap.__version__)
     app.setOrganizationDomain(zapzap.__domain__)
     crash_session_monitor = CrashSessionMonitor(
@@ -160,11 +157,6 @@ def main():
     if is_flatpak():
         desktop_application_dbus = DesktopApplicationDBus(app)
         desktop_application_dbus.start()
-
-    # Compatibilidade com comportamento legado de primeiro acesso
-    if SettingsManager.get("website/open_page", True):
-        QDesktopServices.openUrl(QUrl(zapzap.__website__))
-        SettingsManager.set("website/open_page", False)
 
     should_show_initial_setup = InitialSetupController.should_show()
 

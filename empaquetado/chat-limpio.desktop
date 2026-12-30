@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Name=Chat Limpio
+Comment=Cliente de escritorio para WhatsApp Web
+Exec=chat-limpio %u
+Icon=io.github.isoslinux.ChatLimpio
+Type=Application
+Categories=Network;InstantMessaging;Chat;Qt;
+Keywords=WhatsApp;Chat;Mensajes;
+StartupWMClass=chat-limpio
+MimeType=x-scheme-handler/whatsapp;
+Terminal=false
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true

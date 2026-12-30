@@ -1,28 +1,24 @@
 from PyQt6.QtCore import QFileInfo, QUrl
 
 __version__ = '7.5.3'
-__appname__ = 'ZapZap'
+__appname__ = 'Chat Limpio'
+# Proyecto del que deriva; los catálogos de traducción conservan su nombre.
+__upstream__ = 'ZapZap'
+__upstream_url__ = 'https://github.com/rafatosta/zapzap'
 __comment__ = 'WhatsApp Messenger for linux'
-__domain__ = 'com.rtosta'
-__desktopid__ = 'com.rtosta.zapzap'
-__appid__ = 'zapzap-application'
+__domain__ = 'io.github.isoslinux'
+__desktopid__ = 'io.github.isoslinux.ChatLimpio'
+__appid__ = 'chat-limpio-application'
 
 __author__ = 'Rafael Tosta'
 __email__ = 'rafa.ecomp@gmail.com'
-__website__ = 'https://rtosta.com/zapzap/'
-__bugreport__ = 'https://github.com/rafatosta/zapzap/issues'
-__releases__ = 'https://github.com/rafatosta/zapzap/releases'
-__paypal__ = 'https://www.paypal.com/donate/?business=E7R4BVR45GRC2&no_recurring=0&item_name=ZapZap+-+Whatsapp+Desktop+for+linux%0AAn+unofficial+WhatsApp+desktop+application+written+in+Pyqt6+%2B+PyQt6-WebEngine.&currency_code=USD'
-__pix__ = 'https://nubank.com.br/pagar/3c3r2/LS2hiJJKzv'
-__kofi__ = 'https://ko-fi.com/rafaeltosta'
-__wise__ = 'https://wise.com/pay/me/rafaelt2487'
-__githubSponsor__ = 'https://github.com/sponsors/rafatosta'
-# Compatibility with the historical misspelled public constant.
-__githubSponor__ = __githubSponsor__
+__repository__ = 'isoslinux/chat-limpio'
+__website__ = f'https://github.com/{__repository__}'
+__bugreport__ = f'{__website__}/issues'
+__releases__ = f'{__website__}/releases'
 __licence__ = 'GNU General Public License v3.0'
 
-__donationPage__ = 'https://rtosta.com/zapzap/#donate'
-__downloadPage__ = 'https://rtosta.com/zapzap/#download'
+__downloadPage__ = f'{__releases__}/latest'
 
 __whatsapp_url__ = 'https://web.whatsapp.com/'
 __allowed_hosts__ = [

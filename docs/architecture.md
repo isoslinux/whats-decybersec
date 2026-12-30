@@ -128,7 +128,6 @@ Verificado contra `tool.setuptools.packages`. Mantenha ordenado.
 - `zapzap.features.browser.whatsapp`
 - `zapzap.features.customizations`
 - `zapzap.features.dictionaries`
-- `zapzap.features.donation`
 - `zapzap.features.downloads`
 - `zapzap.features.downloads.ui`
 - `zapzap.features.initial_setup`

@@ -23,9 +23,6 @@ class NotificationsSettingsController(NotificationsSettingsView):
         self.show_msg.checkbox.setChecked(self.model.show_message_preview)
         self.sound.checkbox.setChecked(self.model.sound)
         self.respect_dnd.checkbox.setChecked(self.model.respect_dnd)
-        self.donationMessage.checkbox.setChecked(
-            self.model.donation_message_enabled
-        )
 
     def _sync_notification_controls(self):
         enabled = self.notify_groupBox.checkbox.isChecked()
@@ -51,9 +48,6 @@ class NotificationsSettingsController(NotificationsSettingsView):
         )
         self.respect_dnd.checkbox.toggled.connect(
             self._handle_toggle_respect_dnd
-        )
-        self.donationMessage.checkbox.toggled.connect(
-            self._handle_toggle_donation_message
         )
         self.show_all_action.triggered.connect(
             lambda: self._apply_privacy_preset(True, True, True)
@@ -95,5 +89,3 @@ class NotificationsSettingsController(NotificationsSettingsView):
     def _handle_toggle_respect_dnd(self, is_enabled: bool):
         self.model.respect_dnd = is_enabled
 
-    def _handle_toggle_donation_message(self, is_enabled: bool):
-        self.model.donation_message_enabled = is_enabled

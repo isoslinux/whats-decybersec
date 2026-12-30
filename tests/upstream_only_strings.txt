@@ -1,0 +1,35 @@
+A simple and secure way to support ZapZap from anywhere.
+Choose how to support
+Close donations page
+Continue securely in your browser and complete the contribution with your banking app.
+Control occasional messages shown by the application itself.
+Don't show again
+Donate
+Every contribution helps cover infrastructure costs, fix problems, and keep ZapZap free for everyone.
+Every option opens its official page in your default browser. ZapZap never processes payment information.
+External link. Opens in your default browser.
+GitHub Sponsors
+Help keep ZapZap alive
+International contributions with reduced fees and competitive exchange rates.
+Ko-fi
+Learn how to contribute to the project's development.
+Learn more about ZapZap ↗
+Make a one-time or recurring contribution and help keep the project active.
+Occasionally show messages supporting ZapZap's development.
+Open donations page
+Open the official {method} page in your browser
+Open {method} in your browser
+Opens in your browser
+Opens the official external contribution page.
+PayPal
+Pix
+Return to the previous browser page.
+Show ways to support ZapZap development.
+Support ZapZap
+Support ZapZap through GitHub and help fund its long-term development.
+Support reminders
+Wise
+Your donation helps keep the project running, improve resources and guarantee your privacy and freedom.
+Your support makes a difference
+ZapZap is free and open source. Your contributions help keep the project active, improve the application, and develop new features.
+ZapZap messages
