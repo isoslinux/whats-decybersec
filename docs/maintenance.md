@@ -162,7 +162,6 @@ Workflows mantidos:
 - `build-windows.yml`
 - `quality.yml`
 - `release-candidate.yml`
-- `release-deploy.yml`
 - `whats-decybersec.yml`
 <!-- structure-check:workflows:end -->
 

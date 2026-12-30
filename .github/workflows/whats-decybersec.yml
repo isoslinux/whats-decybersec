@@ -5,6 +5,8 @@ name: Whats-Decybersec
 on:
   schedule:
     - cron: "17 5 * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -40,7 +42,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           codigo=0; bash empaquetado/integrar-zapzap.sh || codigo=$?
           [ "$codigo" = 0 ] || [ "$codigo" = 10 ] || exit "$codigo"
-          if [ "$codigo" = 0 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$codigo" = 0 ] || [ "$GITHUB_EVENT_NAME" != schedule ]; then
             echo "construir=si" >> "$GITHUB_OUTPUT"
           fi
       - name: Dependencias
