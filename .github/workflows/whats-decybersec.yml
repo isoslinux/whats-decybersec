@@ -69,6 +69,9 @@ jobs:
           bash empaquetado/appimage.sh
           version="$(sed -n "s/^__version__ = '\(.*\)'/\1/p" zapzap/__init__.py)"
           git push origin HEAD:"$GITHUB_REF_NAME"
+          if git rev-parse -q --verify refs/heads/base-zapzap >/dev/null; then
+            git push origin base-zapzap
+          fi
           gh release view "$version" >/dev/null 2>&1 \
             || gh release create "$version" --target "$(git rev-parse HEAD)" \
                  --title "Whats-Decybersec $version" --notes "Basado en ZapZap $version."
