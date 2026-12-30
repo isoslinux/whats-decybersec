@@ -1,24 +1,20 @@
 from PyQt6.QtCore import QFileInfo, QUrl
 
 __version__ = '7.5.3'
-__appname__ = 'Chat Limpio'
-# Proyecto del que deriva; los catálogos de traducción conservan su nombre.
-__upstream__ = 'ZapZap'
-__upstream_url__ = 'https://github.com/rafatosta/zapzap'
+__appname__ = 'ZapZap'
 __comment__ = 'WhatsApp Messenger for linux'
-__domain__ = 'io.github.isoslinux'
-__desktopid__ = 'io.github.isoslinux.ChatLimpio'
-__appid__ = 'chat-limpio-application'
+__domain__ = 'com.rtosta'
+__desktopid__ = 'com.rtosta.zapzap'
+__appid__ = 'zapzap-application'
 
 __author__ = 'Rafael Tosta'
 __email__ = 'rafa.ecomp@gmail.com'
-__repository__ = 'isoslinux/chat-limpio'
-__website__ = f'https://github.com/{__repository__}'
-__bugreport__ = f'{__website__}/issues'
-__releases__ = f'{__website__}/releases'
+__website__ = 'https://rtosta.com/zapzap/'
+__bugreport__ = 'https://github.com/rafatosta/zapzap/issues'
+__releases__ = 'https://github.com/rafatosta/zapzap/releases'
 __licence__ = 'GNU General Public License v3.0'
 
-__downloadPage__ = f'{__releases__}/latest'
+__downloadPage__ = 'https://rtosta.com/zapzap/#download'
 
 __whatsapp_url__ = 'https://web.whatsapp.com/'
 __allowed_hosts__ = [
@@ -40,3 +36,18 @@ else:
 LIMITE_USERS = 5
 
 APP_PATH = QFileInfo(__file__).absolutePath()
+
+# --- Chat Limpio -----------------------------------------------------------
+# Identidad propia. Va al final, sin tocar las líneas de arriba, para que la
+# versión y los datos de ZapZap se integren sin conflictos.
+__upstream__ = __appname__
+__upstream_url__ = 'https://github.com/rafatosta/zapzap'
+__appname__ = 'Chat Limpio'
+__domain__ = 'io.github.isoslinux'
+__desktopid__ = 'io.github.isoslinux.ChatLimpio'
+__appid__ = 'chat-limpio-application'
+__repository__ = 'isoslinux/chat-limpio'
+__website__ = f'https://github.com/{__repository__}'
+__bugreport__ = f'{__website__}/issues'
+__releases__ = f'{__website__}/releases'
+__downloadPage__ = f'{__releases__}/latest'
