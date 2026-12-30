@@ -6,6 +6,14 @@ RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="$(sed -n "s/^__version__ = '\(.*\)'/\1/p" "$RAIZ/zapzap/__init__.py")"
 QUICK_SHARUN="${QUICK_SHARUN:-/usr/local/bin/quick-sharun}"
 LIB=/usr/lib/x86_64-linux-gnu
+# Al subir de versión, revisar el script y cambiar las dos líneas a la vez. El
+# propio script comprueba el SHA-256 de lo que descarga.
+QUICK_SHARUN_COMMIT=441fd2fb3b2b330e9b21ac7f0d380716337e5d44
+QUICK_SHARUN_SHA256=ed20825d55e1521d7e353a364603dbc70dc762ef205b614de328f4fe595ce31d
+[ -e "$QUICK_SHARUN" ] || wget -qO "$QUICK_SHARUN" \
+  "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/$QUICK_SHARUN_COMMIT/useful-tools/quick-sharun.sh"
+echo "$QUICK_SHARUN_SHA256  $QUICK_SHARUN" | sha256sum --check
+chmod +x "$QUICK_SHARUN"
 TRABAJO="$(mktemp -d)"
 cd "$TRABAJO"
 bash "$RAIZ/empaquetado/instalar-arbol.sh" / AppImage

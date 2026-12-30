@@ -2,7 +2,9 @@ name: Whats-Decybersec
 
 # Cada día busca una versión estable nueva de ZapZap y, si la hay, la prepara en
 # una rama y la propone. Nada llega a main ni se publica hasta que alguien
-# fusiona esa propuesta. Al cambiar main se construyen y publican los paquetes.
+# fusiona esa propuesta. Al cambiar main se construye y publica el paquete .rpm.
+# El .deb y el AppImage no se publican mientras el Qt WebEngine de Ubuntu siga sin
+# parches de seguridad recientes; empaquetado/deb.sh y appimage.sh los construyen.
 #
 # El código de ZapZap solo se ejecuta en «probar» y «construir», que no tienen
 # permiso para escribir en el repositorio.
@@ -17,12 +19,6 @@ permissions:
   contents: read
 
 concurrency: whats-decybersec
-
-env:
-  # Al subir de versión, revisar el script y cambiar las dos líneas a la vez. El
-  # propio script comprueba el SHA-256 de lo que descarga.
-  QUICK_SHARUN_COMMIT: 441fd2fb3b2b330e9b21ac7f0d380716337e5d44
-  QUICK_SHARUN_SHA256: ed20825d55e1521d7e353a364603dbc70dc762ef205b614de328f4fe595ce31d
 
 jobs:
   integrar:
@@ -102,7 +98,7 @@ jobs:
           cat > cuerpo.md <<CUERPO
           Hay una versión nueva de ZapZap. $resultado [Ver la ejecución]($EJECUCION)
 
-          Contiene código ajeno: revisa los cambios antes de aceptarla. Al fusionarla se publican los paquetes. Usa **Create a merge commit**, porque con «squash» la siguiente integración daría conflictos.
+          Contiene código ajeno: revisa los cambios antes de aceptarla. Al fusionarla se publica el paquete de Fedora. Usa **Create a merge commit**, porque con «squash» la siguiente integración daría conflictos.
 
           Los cambios de ZapZap en sus flujos de GitHub no se incluyen.
           CUERPO
@@ -120,7 +116,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ubuntu:26.04
-      options: --shm-size=1g --security-opt seccomp=unconfined --cap-add SYS_PTRACE
+      options: --shm-size=1g --security-opt seccomp=unconfined
     env:
       QT_QPA_PLATFORM: offscreen
       QTWEBENGINE_DISABLE_SANDBOX: "1"
@@ -138,23 +134,12 @@ jobs:
         run: |
           bash empaquetado/dependencias-ubuntu.sh
           apt-get install -y -qq rpm
-          wget -qO /usr/local/bin/quick-sharun \
-            "https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/$QUICK_SHARUN_COMMIT/useful-tools/quick-sharun.sh"
-          echo "$QUICK_SHARUN_SHA256  /usr/local/bin/quick-sharun" | sha256sum --check
-          chmod +x /usr/local/bin/quick-sharun
       - run: bash empaquetado/probar.sh
-      - name: Construir
-        run: |
-          bash empaquetado/deb.sh
-          bash empaquetado/rpm.sh
-          bash empaquetado/appimage.sh
+      - run: bash empaquetado/rpm.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: paquetes
-          path: |
-            dist/*.deb
-            dist/*.rpm
-            dist/*.AppImage
+          path: dist/*.rpm
           if-no-files-found: error
 
   publicar:
@@ -179,7 +164,7 @@ jobs:
         run: |
           version="$(sed -n "s/^__version__ = '\(.*\)'/\1/p" zapzap/__init__.py)"
           [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]
-          (cd dist && sha256sum -- *.deb *.rpm *.AppImage > SHA256SUMS)
+          (cd dist && sha256sum -- *.rpm > SHA256SUMS)
           gh release view "$version" >/dev/null 2>&1 \
             || gh release create "$version" --target "$GITHUB_SHA" \
                  --title "Whats-Decybersec $version" --notes "Basado en ZapZap $version."
