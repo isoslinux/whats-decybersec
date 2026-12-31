@@ -8,6 +8,8 @@ name: Whats-Decybersec
 #
 # El código de ZapZap solo se ejecuta en «probar» y «construir», que no tienen
 # permiso para escribir en el repositorio.
+# actions/checkout debe ser v6.0.3 o posterior: las anteriores no saben clonar un
+# repositorio con formato SHA-256 como este.
 on:
   schedule:
     - cron: "17 5 * * *"
@@ -30,7 +32,7 @@ jobs:
       rama: ${{ steps.integrar.outputs.rama }}
       version: ${{ steps.integrar.outputs.version }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Preparar la versión nueva en una rama
@@ -64,7 +66,7 @@ jobs:
     steps:
       - name: Dependencias básicas
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.integrar.outputs.rama }}
           persist-credentials: false
@@ -127,7 +129,7 @@ jobs:
     steps:
       - name: Dependencias básicas
         run: apt-get update -qq && apt-get install -y -qq git ca-certificates
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Dependencias
@@ -153,7 +155,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       # Solo para leer la versión: aquí no se ejecuta código del repositorio.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
