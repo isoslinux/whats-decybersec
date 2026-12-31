@@ -4,7 +4,8 @@ name: Whats-Decybersec
 # una rama y la propone. Nada llega a main ni se publica hasta que alguien
 # fusiona esa propuesta. Al cambiar main se construyen y publican el .rpm, que usa
 # el motor web de Fedora, y el .deb, que lleva dentro el de Debian en pruebas.
-# Ese motor solo se renueva al publicar otra vez.
+# Ese motor solo se renueva al publicar otra vez: «avisar-motor» abre una
+# incidencia cuando hay uno más reciente, y lanzar este flujo a mano lo publica.
 #
 # El código de ZapZap solo se ejecuta en «probar», «construir» y «construir-deb»,
 # que no tienen permiso para escribir en el repositorio.
@@ -100,7 +101,7 @@ jobs:
           cat > cuerpo.md <<CUERPO
           Hay una versión nueva de ZapZap. $resultado [Ver la ejecución]($EJECUCION)
 
-          Contiene código ajeno: revisa los cambios antes de aceptarla. Al fusionarla se publica el paquete de Fedora. Usa **Create a merge commit**, porque con «squash» la siguiente integración daría conflictos.
+          Contiene código ajeno: revisa los cambios antes de aceptarla. Al fusionarla se publican los paquetes. Usa **Create a merge commit**, porque con «squash» la siguiente integración daría conflictos.
 
           Los cambios de ZapZap en sus flujos de GitHub no se incluyen.
           CUERPO
@@ -111,6 +112,21 @@ jobs:
               "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$RAMA?expand=1" >> cuerpo.md
             gh issue create --title "$titulo" --body-file cuerpo.md
           fi
+
+  avisar-motor:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash empaquetado/avisar-motor.sh
 
   construir:
     # Lanzado a mano desde otra rama construye sin publicar, para probarla.
@@ -170,7 +186,9 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: paquetes-deb
-          path: dist/*.deb
+          path: |
+            dist/*.deb
+            dist/motor-debian.txt
           if-no-files-found: error
           compression-level: 0
 

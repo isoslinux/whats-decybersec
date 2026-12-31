@@ -62,7 +62,8 @@ con `Ctrl+P` o desde el icono de la bandeja.
   versión estable nueva de ZapZap en un pull request. Los paquetes se publican
   solo cuando alguien lo revisa y lo fusiona con «Create a merge commit».
 - **El motor web:** en Fedora se actualiza con el sistema; en Debian, al instalar
-  un `.deb` más reciente.
+  un `.deb` más reciente. Cuando Debian tiene un motor nuevo, el repositorio abre
+  una incidencia para decidir si se publica.
 
 ## Desarrollo
 
