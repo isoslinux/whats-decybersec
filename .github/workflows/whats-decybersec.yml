@@ -2,12 +2,12 @@ name: Whats-Decybersec
 
 # Cada día busca una versión estable nueva de ZapZap y, si la hay, la prepara en
 # una rama y la propone. Nada llega a main ni se publica hasta que alguien
-# fusiona esa propuesta. Al cambiar main se construye y publica el paquete .rpm.
-# El .deb y el AppImage no se publican mientras el Qt WebEngine de Ubuntu siga sin
-# parches de seguridad recientes; empaquetado/deb.sh y appimage.sh los construyen.
+# fusiona esa propuesta. Al cambiar main se construyen y publican el .rpm, que usa
+# el motor web de Fedora, y el .deb, que lleva dentro el de Debian en pruebas.
+# Ese motor solo se renueva al publicar otra vez.
 #
-# El código de ZapZap solo se ejecuta en «probar» y «construir», que no tienen
-# permiso para escribir en el repositorio.
+# El código de ZapZap solo se ejecuta en «probar», «construir» y «construir-deb»,
+# que no tienen permiso para escribir en el repositorio.
 # actions/checkout debe ser v6.0.3 o posterior: las anteriores no saben clonar un
 # repositorio con formato SHA-256 como este.
 on:
@@ -144,8 +144,38 @@ jobs:
           path: dist/*.rpm
           if-no-files-found: error
 
+  # El .deb lleva su propio motor web, tomado de Debian en pruebas porque es el
+  # que recibe los parches de seguridad de Chromium.
+  construir-deb:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    container:
+      image: debian:testing
+      options: --shm-size=1g --security-opt seccomp=unconfined --cap-add SYS_PTRACE
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QTWEBENGINE_DISABLE_SANDBOX: "1"
+      LC_ALL: C.UTF-8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Dependencias básicas
+        run: apt-get update -qq && apt-get install -y -qq git ca-certificates
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash empaquetado/dependencias-ubuntu.sh
+      - run: bash empaquetado/deb.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: paquetes-deb
+          path: dist/*.deb
+          if-no-files-found: error
+          compression-level: 0
+
   publicar:
-    needs: construir
+    needs: [construir, construir-deb]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -160,13 +190,14 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: paquetes
+          pattern: paquetes*
+          merge-multiple: true
           path: dist
       - name: Publicar
         run: |
           version="$(sed -n "s/^__version__ = '\(.*\)'/\1/p" zapzap/__init__.py)"
           [[ "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]
-          (cd dist && sha256sum -- *.rpm > SHA256SUMS)
+          (cd dist && sha256sum -- *.rpm *.deb > SHA256SUMS)
           gh release view "$version" >/dev/null 2>&1 \
             || gh release create "$version" --target "$GITHUB_SHA" \
                  --title "Whats-Decybersec $version" --notes "Basado en ZapZap $version."

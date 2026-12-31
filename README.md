@@ -32,10 +32,14 @@ creado por Rafael Tosta, y lo deja en lo esencial.
 | Sistema | Paquete |
 |---|---|
 | Fedora | `sudo dnf install ./whats-decybersec-*.noarch.rpm` |
+| Debian 13 o posterior (64 bits) | `sudo apt install ./whats-decybersec_*_amd64.deb` |
 
-Por ahora solo se publica el paquete de Fedora. El `.deb` y el `.AppImage` se
-pueden construir con `empaquetado/`, pero dependen del motor web de Ubuntu, que
-en la 26.04 no recibe los parches de seguridad recientes.
+Los dos están en [Releases](https://github.com/isoslinux/whats-decybersec/releases/latest).
+
+Debian no da parches de seguridad a su motor web (Qt WebEngine), así que el
+`.deb` lleva dentro el suyo, tomado de Debian en pruebas. Por eso ocupa unos
+200 MB, y por eso `apt` no lo actualiza: hay que instalar cada versión nueva del
+paquete. El `.AppImage` se puede construir con `empaquetado/`, pero no se publica.
 
 En Fedora, los vídeos de WhatsApp necesitan además el descodificador H.264, que
 está en [RPM Fusion](https://rpmfusion.org/Configuration):
@@ -55,8 +59,10 @@ con `Ctrl+P` o desde el icono de la bandeja.
 
 - **Funciones de WhatsApp:** llegan solas, porque se carga WhatsApp Web.
 - **La aplicación:** `.github/workflows/whats-decybersec.yml` propone cada
-  versión estable nueva de ZapZap en un pull request. El paquete se publica
+  versión estable nueva de ZapZap en un pull request. Los paquetes se publican
   solo cuando alguien lo revisa y lo fusiona con «Create a merge commit».
+- **El motor web:** en Fedora se actualiza con el sistema; en Debian, al instalar
+  un `.deb` más reciente.
 
 ## Desarrollo
 
