@@ -9,7 +9,10 @@ TRABAJO="$(mktemp -d)"
 trap 'rm -rf "$TRABAJO"' EXIT
 cd "$TRABAJO"
 bash "$RAIZ/empaquetado/autonomo.sh" DEB
-MOTOR="$(dpkg-query -W -f '${Version}' libqt6webenginecore6)"
+MOTOR="$(dpkg-query -W -f '${Version}' libqt6webenginecore6 | sed 's/+b[0-9]*$//')"
+# La versión incluye el motor para que apt vea como actualización un paquete que
+# solo cambia eso. El nombre del archivo no, para que sustituya al publicado.
+VERSION_DEB="$VERSION+motor$(tr -c '0-9A-Za-z.\n' . <<< "$MOTOR")"
 
 ARBOL="$TRABAJO/arbol"
 OPT="$ARBOL/opt/whats-decybersec"
@@ -50,7 +53,7 @@ install -Dm644 "$RAIZ/share/icons/$ID.svg" "$ARBOL/usr/share/icons/hicolor/scala
 install -Dm644 "$RAIZ/LICENSE" "$ARBOL/usr/share/doc/whats-decybersec/copyright"
 cat > "$ARBOL/DEBIAN/control" <<CONTROL
 Package: whats-decybersec
-Version: $VERSION
+Version: $VERSION_DEB
 Section: net
 Priority: optional
 Architecture: amd64
@@ -67,3 +70,5 @@ Description: Cliente de escritorio limpio para WhatsApp Web
  Incluye su propio Qt WebEngine ($MOTOR), que se actualiza con este paquete.
 CONTROL
 dpkg-deb --root-owner-group -Zxz --build "$ARBOL" "$RAIZ/dist/whats-decybersec_${VERSION}_amd64.deb"
+# avisar-motor.sh lo compara cada día con el de Debian.
+echo "$MOTOR" > "$RAIZ/dist/motor-debian.txt"
