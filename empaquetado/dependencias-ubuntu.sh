@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dependencias para construir y probar en ubuntu:26.04.
+# Dependencias para construir y probar en ubuntu:26.04 o debian:testing.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
